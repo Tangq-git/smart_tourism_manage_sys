@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ithema.mapper.ScenicSpotMapper">
+
+    <select id="selectList" resultType="com.ithema.entity.ScenicSpot">
+
+        select *
+        from scenic_spot
+
+        <where>
+            <if test="spotName != null and spotName != ''">
+                and name like concat('%', #{spotName}, '%')
+            </if>
+        </where>
+
+        order by sort_order asc
+
+    </select>
+
+    <select id="selectById" resultType="com.ithema.entity.ScenicSpot">
+        select *
+        from scenic_spot
+        where id = #{id}
+    </select>
+
+    <insert id="insert">
+        insert into scenic_spot(
+            name,
+            region,
+            cover_img,
+            images,
+            intro,
+            address,
+            longitude,
+            latitude,
+            open_time,
+            sort_order,
+            status
+        )
+        values(
+                  #{name},
+                  #{region},
+                  #{coverImg},
+                  #{images},
+                  #{intro},
+                  #{address},
+                  #{longitude},
+                  #{latitude},
+                  #{openTime},
+                  #{sortOrder},
+                  #{status}
+              )
+    </insert>
+
+    <update id="update">
+        update scenic_spot
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="region != null">region = #{region},</if>
+            <if test="coverImg != null">cover_img = #{coverImg},</if>
+            <if test="images != null">images = #{images},</if>
+            <if test="intro != null">intro = #{intro},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="longitude != null">longitude = #{longitude},</if>
+            <if test="latitude != null">latitude = #{latitude},</if>
+            <if test="openTime != null">open_time = #{openTime},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="status != null">status = #{status}</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete
+        from scenic_spot
+        where id = #{id}
+    </delete>
+
+</mapper>
