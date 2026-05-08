@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ithema.mapper.FacilityMapper">
+
+    <select id="selectList"
+            resultType="com.ithema.entity.Facility">
+
+        select *
+        from facility
+
+        <where>
+
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+
+            <if test="categoryId != null">
+                and category_id = #{categoryId}
+            </if>
+
+            <if test="status != null">
+                and status = #{status}
+            </if>
+
+            <if test="spotId != null">
+                and spot_id = #{spotId}
+            </if>
+
+        </where>
+
+        order by create_time desc
+
+    </select>
+
+    <select id="selectById"
+            resultType="com.ithema.entity.Facility">
+
+        select *
+        from facility
+        where id = #{id}
+
+    </select>
+
+    <insert id="insert">
+
+        insert into facility(
+            category_id,
+            name,
+            location,
+            status,
+            maintenance_date,
+            remark,
+            spot_id
+        )
+        values(
+                  #{categoryId},
+                  #{name},
+                  #{location},
+                  #{status},
+                  #{maintenanceDate},
+                  #{remark},
+                  #{spotId}
+              )
+
+    </insert>
+
+    <update id="update">
+
+        update facility
+
+        <set>
+
+            <if test="categoryId != null">
+                category_id = #{categoryId},
+            </if>
+
+            <if test="name != null">
+                name = #{name},
+            </if>
+
+            <if test="location != null">
+                location = #{location},
+            </if>
+
+            <if test="status != null">
+                status = #{status},
+            </if>
+
+            <if test="maintenanceDate != null">
+                maintenance_date = #{maintenanceDate},
+            </if>
+
+            <if test="remark != null">
+                remark = #{remark},
+            </if>
+
+            <if test="spotId != null">
+                spot_id = #{spotId}
+            </if>
+
+        </set>
+
+        where id = #{id}
+
+    </update>
+
+    <delete id="deleteById">
+
+        delete from facility
+        where id = #{id}
+
+    </delete>
+
+</mapper>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ithema.mapper.FacilityCategoryMapper">
+
+    <select id="selectList"
+            resultType="com.ithema.entity.FacilityCategory">
+
+        select *
+        from facility_category
+
+        <where>
+
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+
+        </where>
+
+        order by sort_order asc
+
+    </select>
+
+    <select id="selectById"
+            resultType="com.ithema.entity.FacilityCategory">
+
+        select *
+        from facility_category
+        where id = #{id}
+
+    </select>
+
+    <insert id="insert">
+
+        insert into facility_category(
+            name,
+            sort_order,
+            status
+        )
+        values(
+                  #{name},
+                  #{sortOrder},
+                  #{status}
+              )
+
+    </insert>
+
+    <update id="update">
+
+        update facility_category
+
+        <set>
+
+            <if test="name != null">
+                name = #{name},
+            </if>
+
+            <if test="sortOrder != null">
+                sort_order = #{sortOrder},
+            </if>
+
+            <if test="status != null">
+                status = #{status}
+            </if>
+
+        </set>
+
+        where id = #{id}
+
+    </update>
+
+    <delete id="deleteById">
+
+        delete from facility_category
+        where id = #{id}
+
+    </delete>
+
+</mapper>

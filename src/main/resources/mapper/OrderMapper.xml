@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ithema.mapper.OrdersMapper">
+
+    <select id="selectList" resultType="com.ithema.entity.Orders">
+
+        select *
+        from orders
+
+        <where>
+
+            <if test="orderNo != null and orderNo != ''">
+                and order_no like concat('%', #{orderNo}, '%')
+            </if>
+
+            <if test="visitorName != null and visitorName != ''">
+                and visitor_name like concat('%', #{visitorName}, '%')
+            </if>
+
+            <if test="status != null">
+                and status = #{status}
+            </if>
+
+        </where>
+
+        order by create_time desc
+
+    </select>
+
+    <select id="selectById" resultType="com.ithema.entity.Orders">
+
+        select *
+        from orders
+        where id = #{id}
+
+    </select>
+
+    <insert id="insert">
+
+        insert into orders(
+            order_no,
+            ticket_id,
+            ticket_name,
+            spot_id,
+            spot_name,
+            visitor_name,
+            visitor_phone,
+            quantity,
+            amount,
+            status,
+            qr_code,
+            use_time,
+            cancel_time,
+            pay_time
+        )
+        values(
+                  #{orderNo},
+                  #{ticketId},
+                  #{ticketName},
+                  #{spotId},
+                  #{spotName},
+                  #{visitorName},
+                  #{visitorPhone},
+                  #{quantity},
+                  #{amount},
+                  #{status},
+                  #{qrCode},
+                  #{useTime},
+                  #{cancelTime},
+                  #{payTime}
+              )
+
+    </insert>
+
+    <update id="update">
+
+        update orders
+
+        <set>
+
+            <if test="orderNo != null">
+                order_no = #{orderNo},
+            </if>
+
+            <if test="ticketId != null">
+                ticket_id = #{ticketId},
+            </if>
+
+            <if test="ticketName != null">
+                ticket_name = #{ticketName},
+            </if>
+
+            <if test="spotId != null">
+                spot_id = #{spotId},
+            </if>
+
+            <if test="spotName != null">
+                spot_name = #{spotName},
+            </if>
+
+            <if test="visitorName != null">
+                visitor_name = #{visitorName},
+            </if>
+
+            <if test="visitorPhone != null">
+                visitor_phone = #{visitorPhone},
+            </if>
+
+            <if test="quantity != null">
+                quantity = #{quantity},
+            </if>
+
+            <if test="amount != null">
+                amount = #{amount},
+            </if>
+
+            <if test="status != null">
+                status = #{status},
+            </if>
+
+            <if test="qrCode != null">
+                qr_code = #{qrCode},
+            </if>
+
+            <if test="useTime != null">
+                use_time = #{useTime},
+            </if>
+
+            <if test="cancelTime != null">
+                cancel_time = #{cancelTime},
+            </if>
+
+            <if test="payTime != null">
+                pay_time = #{payTime}
+            </if>
+
+        </set>
+
+        where id = #{id}
+
+    </update>
+
+    <delete id="deleteById">
+
+        delete from orders
+        where id = #{id}
+
+    </delete>
+
+</mapper>
